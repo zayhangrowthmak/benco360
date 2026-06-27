@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0a0a0a;
+  --color-paper: #ffffff;
+  --color-accent: #1298cf;
+  --color-accent-deep: #0c7aac;
+  --color-mute: #5d6470;
+  --color-hairline: #e5e6e2;
+  --color-cream: #f4f3ee;
+
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, sans-serif;
+
+  --text-mega: clamp(4rem, 6.4vw, 6rem);
+  --text-huge: clamp(2.75rem, 5vw, 4.5rem);
+  --text-display: clamp(2rem, 3.2vw, 2.75rem);
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.hairline {
+  border-color: var(--color-hairline);
+}
+
+/* The horizontal seam — mobile-only, rotates the desktop split 90°. */
+.seam-h {
+  background-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(10, 10, 10, 0.08) 12%,
+    rgba(18, 152, 207, 0.32) 50%,
+    rgba(10, 10, 10, 0.08) 88%,
+    transparent 100%
+  );
+  animation: seam-breathe 9s ease-in-out infinite;
+}
+
+/* The vertical seam — the literal split between the Two Eyes. Breathes slowly. */
+.seam {
+  background-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(10, 10, 10, 0.08) 12%,
+    rgba(18, 152, 207, 0.22) 50%,
+    rgba(10, 10, 10, 0.08) 88%,
+    transparent 100%
+  );
+  animation: seam-breathe 9s ease-in-out infinite;
+}
+@keyframes seam-breathe {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+
+/* The floating connection dot at the seam — a slow ambient drift. */
+@keyframes dot-float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(-22px); }
+  50% { transform: translate(-50%, -50%) translateY(22px); }
+}
+.dot-float {
+  animation: dot-float 7.5s ease-in-out infinite;
+}
+
+/* Word reveal on mount — used in the hero. */
+@keyframes word-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(0.6em) rotateX(40deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+.word-rise > span {
+  display: inline-block;
+  animation: word-rise 0.95s var(--ease-out-soft) both;
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+}
+
+/* Marquee — used in the proof band. */
+@keyframes marquee-x {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee-x 38s linear infinite;
+}
+.marquee-pause:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .seam {
+    opacity: 1;
+  }
+}
