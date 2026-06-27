@@ -5,163 +5,202 @@ import { useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Container } from "@/app/components/Container";
 import { Reveal } from "@/app/components/Reveal";
+import { IconBank, IconDna, IconSignal, IconCap } from "@/app/components/BrandIcons";
 
 const INDUSTRIES = [
   {
-    name: "BFSI",
-    full: "Banking, Financial Services & Insurance",
+    name: "Banking, Financial Services & Insurance (BFSI)",
+    short: "BFSI",
     services: ["BPO / CX (banking back-office)", "Collections & compliance"],
     products: ["Weeve (loan-collections SaaS)"],
     href: "#industries-bfsi",
+    Icon: IconBank,
   },
   {
     name: "Healthcare & Life Sciences",
-    full: "Health systems, research bodies, diagnostics",
+    short: "Healthcare",
     services: ["Genomic Lab Services (sample-to-report)"],
     products: ["Twine (NGS platform — clinical & research)"],
     href: "#industries-healthcare",
+    Icon: IconDna,
   },
   {
     name: "Telecom & Technology",
-    full: "Carriers and tech enterprises",
+    short: "Telecom",
     services: ["BPO / CX (omnichannel support)", "AI & Automation"],
     products: ["Resilience360 (infrastructure risk)"],
     href: "#industries-telecom",
+    Icon: IconSignal,
   },
   {
     name: "Education & E-Learning",
-    full: "Universities, edtech, public-sector education",
+    short: "Education",
     services: ["BPO / CX (learner support)"],
     products: ["Resilience360 (disaster-mgmt education)"],
     href: "#industries-education",
+    Icon: IconCap,
   },
 ];
 
 export function Industries() {
-  const [open, setOpen] = useState<number | null>(null);
-  const reduce = useReducedMotion();
-
   return (
-    <section id="industries" aria-labelledby="industries-heading" className="relative bg-paper py-20 md:py-32">
+    <section
+      id="industries"
+      aria-labelledby="industries-heading"
+      className="relative bg-cream py-20 md:py-32"
+    >
       <Container>
+        {/* Centered cyan title + underline — mirrors the live site treatment. */}
         <Reveal>
-          <div className="flex flex-col items-start gap-4 md:flex-row md:items-end md:justify-between">
-            <div>
-              <div className="flex items-center gap-3">
-                <span aria-hidden className="h-px w-12 bg-ink" />
-                <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-ink">
-                  Or come in by your industry
-                </p>
-              </div>
-              <h2
-                id="industries-heading"
-                className="mt-6 max-w-3xl font-extrabold leading-[0.95] tracking-[-0.03em]"
-                style={{ fontSize: "var(--text-huge)" }}
-              >
-                Pick your world.<br />
-                <span className="text-mute">See what Bencos runs</span><br />
-                <span className="text-mute">and what Bencos ships</span> — <span className="text-accent italic font-medium">both</span>.
-              </h2>
-            </div>
-            <p className="max-w-sm text-[15px] leading-relaxed text-ink/70">
-              Every industry tile reveals both Services and Products relevant to it. The two-eyes
-              principle holds at the vertical level too.
+          <div className="mx-auto max-w-3xl text-center">
+            <h2
+              id="industries-heading"
+              className="font-extrabold leading-[1.05] tracking-[-0.02em] text-accent"
+              style={{ fontSize: "var(--text-huge)" }}
+            >
+              Industries We Serve
+            </h2>
+            <div className="mx-auto mt-6 h-[3px] w-20 rounded-full bg-accent" />
+            <p className="mx-auto mt-6 max-w-xl text-[15px] leading-relaxed text-ink/70">
+              Hover any card to see which Services we run and which Products we ship for that
+              vertical — both eyes, every industry.
             </p>
           </div>
         </Reveal>
 
-        <ul className="mt-14 divide-y divide-ink/15 border-y border-ink/15 md:mt-20">
-          {INDUSTRIES.map((ind, i) => {
-            const isOpen = open === i;
-            return (
-              <Reveal key={ind.name} delay={i * 90} y={12}>
-                <li>
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? null : i)}
-                    className="group flex w-full items-center justify-between gap-6 py-8 text-left transition-colors hover:bg-cream/70 md:py-10"
-                    aria-expanded={isOpen}
-                  >
-                    <div className="flex items-baseline gap-5 md:gap-8">
-                      <span className="font-mono text-[12px] tabular-nums text-mute transition-colors group-hover:text-accent">
-                        0{i + 1}
-                      </span>
-                      <div>
-                        <span
-                          className="block font-extrabold tracking-[-0.025em] text-ink transition-transform duration-300 group-hover:translate-x-1"
-                          style={{ fontSize: "var(--text-display)" }}
-                        >
-                          {ind.name}
-                        </span>
-                        <span className="mt-1 block text-[14px] text-mute">{ind.full}</span>
-                      </div>
-                    </div>
-                    <motion.span
-                      aria-hidden
-                      initial={false}
-                      animate={{ rotate: isOpen ? 45 : 0, scale: isOpen ? 1.05 : 1 }}
-                      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                      className={[
-                        "flex h-10 w-10 shrink-0 items-center justify-center rounded-full border text-[18px] transition-colors",
-                        isOpen ? "border-accent bg-accent text-paper" : "border-ink/30 text-ink group-hover:border-ink",
-                      ].join(" ")}
-                    >
-                      +
-                    </motion.span>
-                  </button>
-                  <AnimatePresence initial={false}>
-                    {isOpen && (
-                      <motion.div
-                        key="content"
-                        initial={reduce ? false : { height: 0, opacity: 0 }}
-                        animate={{ height: "auto", opacity: 1 }}
-                        exit={reduce ? undefined : { height: 0, opacity: 0 }}
-                        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                        className="overflow-hidden"
-                      >
-                        <motion.div
-                          initial={reduce ? false : { y: -8 }}
-                          animate={{ y: 0 }}
-                          exit={reduce ? undefined : { y: -8 }}
-                          transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                          className="grid grid-cols-1 gap-8 pb-10 pl-0 md:grid-cols-2 md:gap-16 md:pl-20"
-                        >
-                          <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-mute">
-                              Services we run
-                            </p>
-                            <ul className="mt-4 space-y-2 text-[16px] text-ink">
-                              {ind.services.map((s) => (
-                                <li key={s} className="leading-snug">— {s}</li>
-                              ))}
-                            </ul>
-                          </div>
-                          <div>
-                            <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent">
-                              Products we ship
-                            </p>
-                            <ul className="mt-4 space-y-2 text-[16px] text-ink">
-                              {ind.products.map((p) => (
-                                <li key={p} className="leading-snug">— {p}</li>
-                              ))}
-                            </ul>
-                            <Link
-                              href={ind.href}
-                              className="mt-6 inline-flex items-center gap-2 text-[13px] font-medium text-ink underline decoration-accent decoration-2 underline-offset-4 hover:text-accent"
-                            >
-                              See the full {ind.name} page →
-                            </Link>
-                          </div>
-                        </motion.div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                </li>
-              </Reveal>
-            );
-          })}
+        {/* Cards — rounded cyan borders with floating icon chip on top. */}
+        <ul className="mx-auto mt-16 grid max-w-6xl grid-cols-1 gap-6 sm:grid-cols-2 md:mt-20 md:gap-8 lg:grid-cols-4">
+          {INDUSTRIES.map((ind, i) => (
+            <IndustryCard key={ind.short} {...ind} delay={i * 110} />
+          ))}
         </ul>
       </Container>
     </section>
+  );
+}
+
+function IndustryCard({
+  name,
+  short,
+  services,
+  products,
+  href,
+  Icon,
+  delay,
+}: {
+  name: string;
+  short: string;
+  services: string[];
+  products: string[];
+  href: string;
+  Icon: (props: { className?: string; strokeWidth?: number }) => React.ReactNode;
+  delay: number;
+}) {
+  const [open, setOpen] = useState(false);
+  const reduce = useReducedMotion();
+
+  return (
+    <Reveal delay={delay}>
+      <li
+        className="group relative pt-9"
+        onMouseEnter={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
+        onFocus={() => setOpen(true)}
+        onBlur={() => setOpen(false)}
+        tabIndex={0}
+      >
+        {/* Floating icon chip — sits on the top edge of the card */}
+        <motion.div
+          animate={reduce ? {} : { y: open ? -4 : 0, rotate: open ? -6 : 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          className={[
+            "absolute left-1/2 top-0 z-10 -translate-x-1/2 flex h-[68px] w-[68px] items-center justify-center rounded-full border-2 bg-paper transition-colors duration-500",
+            open ? "border-accent text-accent" : "border-accent/60 text-accent",
+          ].join(" ")}
+        >
+          <Icon className="h-8 w-8" strokeWidth={1.5} />
+          {!reduce && (
+            <motion.span
+              aria-hidden
+              initial={{ opacity: 0 }}
+              animate={{ opacity: open ? 1 : 0 }}
+              transition={{ duration: 0.4 }}
+              className="absolute inset-0 rounded-full"
+              style={{ boxShadow: "0 0 22px 2px rgba(18,152,207,0.4)" }}
+            />
+          )}
+        </motion.div>
+
+        {/* The card itself — rounded cyan border, paper background */}
+        <div
+          className={[
+            "relative flex min-h-[260px] flex-col items-center justify-center rounded-3xl border-2 bg-paper px-6 pt-12 pb-7 text-center transition-[border-color,box-shadow,background-color] duration-500 md:min-h-[280px]",
+            open
+              ? "border-accent shadow-[0_18px_44px_-22px_rgba(18,152,207,0.55)]"
+              : "border-accent/45",
+          ].join(" ")}
+        >
+          {/* Default content — industry name */}
+          <AnimatePresence mode="wait" initial={false}>
+            {!open ? (
+              <motion.div
+                key="name"
+                initial={reduce ? false : { opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={reduce ? undefined : { opacity: 0 }}
+                transition={{ duration: 0.3 }}
+                className="flex flex-col items-center"
+              >
+                <h3
+                  className="font-extrabold leading-[1.15] tracking-[-0.015em] text-ink"
+                  style={{ fontSize: "clamp(1.05rem, 1.3vw, 1.25rem)" }}
+                >
+                  {name}
+                </h3>
+                <p className="mt-3 text-[11px] font-semibold uppercase tracking-[0.18em] text-mute">
+                  Hover to see what we do here
+                </p>
+              </motion.div>
+            ) : (
+              <motion.div
+                key="detail"
+                initial={reduce ? { opacity: 0 } : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -4 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="flex w-full flex-col gap-4 text-left"
+              >
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-ink">
+                    Services we run
+                  </p>
+                  <ul className="mt-2 space-y-1 text-[13px] leading-snug text-ink/80">
+                    {services.map((s) => (
+                      <li key={s}>— {s}</li>
+                    ))}
+                  </ul>
+                </div>
+                <div>
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-accent">
+                    Products we ship
+                  </p>
+                  <ul className="mt-2 space-y-1 text-[13px] leading-snug text-ink/80">
+                    {products.map((p) => (
+                      <li key={p}>— {p}</li>
+                    ))}
+                  </ul>
+                </div>
+                <Link
+                  href={href}
+                  className="mt-auto inline-flex items-center gap-1 self-start text-[12px] font-medium text-accent underline decoration-accent decoration-2 underline-offset-4"
+                >
+                  See full page →
+                </Link>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      </li>
+    </Reveal>
   );
 }
